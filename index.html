@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Compare a trial energy and a d-wave pair correlation against certified bounds for a finite Hubbard lattice.">
+  <title>SectorCheck · Finite-lattice notebook</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><a class="brand" href="#main"><svg aria-hidden="true" viewBox="0 0 32 32"><path d="M3 3h26v26H3z M3 16h26 M16 3v26 M3 29 29 3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="16" cy="16" r="4" fill="currentColor"/></svg>SectorCheck</a><nav aria-label="Sections"><a href="#experiment">Experiment</a><a href="#sector">Sector audit</a><a href="#reproduce">Reproduce ↗</a></nav></header>
+<main id="main">
+<section class="intro"><div><p class="kicker">COMPUTATIONAL PHYSICS &nbsp;/&nbsp; FINITE LATTICES</p><h1>What does a pair<br>signal <em>cost?</em></h1><p class="lead">A positive pair correlation on this two-electron lattice requires excitation. Test whether a trial energy leaves enough room for the signal.</p></div>
+<aside class="sample"><div class="sample-label">MODEL SPECIMEN <strong>OSC–01614</strong></div><svg id="lattice" viewBox="0 0 232 135" role="img" aria-label="Six by six periodic square lattice. The marked sites are separated by three steps in both directions."></svg><div class="sample-label bottom">6 × 6 PERIODIC SQUARE <span>U/t = 8</span></div></aside></section>
+<section id="experiment" aria-labelledby="experiment-title"><div class="section-title"><p class="kicker">TWO-ELECTRON SECTOR</p><h2 id="experiment-title">Energy consistency test</h2></div>
+<div class="experiment-grid"><div class="control-card">
+<div class="pair-title"><label for="correlation">Pair correlation <i>P</i></label><output id="corr-out" for="correlation">0.002830</output></div>
+<input id="correlation" type="range" min="0" max="0.005" step="0.000005" value="0.00283" aria-describedby="corr-help">
+<div class="scale"><span>0</span><span>0.005</span></div>
+<p id="corr-help" class="help">The published material row prints 0.00283. Its statistical uncertainty is unspecified.</p>
+<div class="presets" aria-label="Correlation presets"><button type="button" id="printed">Printed value</button><button type="button" id="rounded">Rounding floor</button></div>
+<div class="pair-title space"><label for="energy">Trial excess energy</label><output id="energy-out" for="energy">0.100 t</output></div>
+<input id="energy" type="range" min="0" max="0.36" step="0.001" value="0.100" aria-describedby="energy-help"><div class="scale"><span>0 t</span><span>0.36 t</span></div>
+<p id="energy-help" class="help">An adjustable hypothetical input above the ground energy. Move it to test the pair of values.</p>
+<div class="bounds"><div><span>Excited weight ≥</span><strong id="weight">2.547%</strong></div><div><span>Excess energy ≥</span><strong id="minimum">0.18147 t</strong></div></div>
+</div>
+<figure class="chart"><figcaption><strong>Energy vs. pair correlation</strong><span>Mean energy above ground, in t</span></figcaption>
+<svg id="plot" role="img" aria-labelledby="plot-title plot-desc" viewBox="0 0 540 250"><title id="plot-title">Feasibility diagram</title><desc id="plot-desc">Excess energy must be on or above the diagonal boundary. The circle shows the chosen pair.</desc></svg>
+<div class="legend"><span><b class="line"></b>Certified lower bound</span><span><b class="dot"></b>Trial setting</span></div>
+<div class="verdict" aria-live="polite" aria-atomic="true"><strong id="status">Checking inputs…</strong><span id="reason"></span></div></figure></div></section>
+<section id="sector"><div class="section-title"><p class="kicker">INDEPENDENT CHECK</p><h2>Which particle sector?</h2></div>
+<div class="audit"><div><p>The material row has a mean count of <b>2.9484</b> on 36 sites. The published even-particle rule rounds to three and then selects two. Solving the three-electron problem separately gives a small <b>negative</b> signal.</p><p>At mean count three, the equal mixture of two- and four-electron ground states lies <b id="chord">0.003541 t</b> below the three-electron ground energy. These finite-sector results do not establish bulk superconductivity.</p></div>
+<table><caption>Exact-diagonalization controls · U/t = 8</caption><thead><tr><th scope="col">Electrons</th><th scope="col">Ground E/t</th><th scope="col">Pair signal</th></tr></thead><tbody id="rows"></tbody></table></div></section>
+<section id="reproduce"><div class="section-title"><p class="kicker">METHOD &amp; PROVENANCE</p><h2>Reproduce the notebook</h2></div><div class="audit"><div><p>The translation-averaged <i>d</i>-wave operator at R = (3,3) annihilates the two-electron ground state. For one up and one down electron, P ≤ p<sub>exc</sub>/9 and P ≤ α ΔE/t with α ≈ 0.01559455119. A positive P therefore gives two separate necessary bounds. Passing the energy test alone cannot certify a state.</p><p>The archived solver computes the coefficients in rational arithmetic and cross-checks them in an independently constructed site basis. The earlier zero result is credited in the method. This page evaluates the published constants locally.</p></div><div class="resources"><a href="https://github.com/lyjlcbhtq/osc-hubbard-parity-calibration/blob/396038f12cc8620cdfb604286bf34edbafb6ac70/METHOD.md">Derivation and prior work <span>↗</span></a><a href="https://raw.githubusercontent.com/lyjlcbhtq/osc-hubbard-parity-calibration/396038f12cc8620cdfb604286bf34edbafb6ac70/osc-method-calibration.zip">Offline solver package <span>↓</span></a><a href="results.json">Machine-readable results <span>↗</span></a></div></div></section>
+</main><footer>SectorCheck · Reproducible computational science · December 2026</footer><noscript>Enable JavaScript to run the experiment, or use the linked method and results.</noscript><script type="module" src="app.mjs"></script>
+</body></html>
