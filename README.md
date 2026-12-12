@@ -15,7 +15,7 @@ An interactive consistency test for a d-wave pair correlation on a finite Hubbar
 
 ## Reproduce
 
-Run `python -m http.server 8000` in this directory and open `http://localhost:8000`. The web notebook uses static HTML, CSS, JavaScript and the included JSON. It has no external runtime dependencies. Run `node --test test.mjs` to check values and edge cases. The cover figure can be rebuilt with Python and Pillow using `python make_figure.py`.
+Run `python -m http.server 8000` in this directory and open `http://localhost:8000`. The web notebook uses static HTML, CSS, JavaScript and the included JSON. It has no external runtime dependencies. Run `node --test test.mjs` to check all 361,361 slider combinations against the exact rational coefficient. Near a boundary, extra decimal places keep a positive shortfall visible. For example, at P = 0.002885 and a trial of 0.185 t, the displayed minimum is 0.18500051 t. The cover figure can be rebuilt with Python and Pillow using `python make_figure.py`.
 
 To reproduce the underlying calculation, download the pinned [16.9 KB offline solver archive](https://raw.githubusercontent.com/lyjlcbhtq/osc-hubbard-parity-calibration/396038f12cc8620cdfb604286bf34edbafb6ac70/osc-method-calibration.zip). It requires Python, NumPy, SciPy and threadpoolctl. Run `python -B reproduce.py` after extraction. ZIP SHA-256 is `d02a44eb5cefc963427121e3f5d3029338515a5e1fa1e72a5b4601bf163ade98`. The chart evaluates the archived coefficients without rerunning diagonalization in the browser.
 

@@ -13,6 +13,17 @@ export function comparePair(correlation, excessEnergy, certificate) {
     shortfall: minimumEnergy - excessEnergy, energyConsistent: excessEnergy >= minimumEnergy };
 }
 
+// The energy slider steps by 0.001 t. Keep the bound independent of the
+// selected trial and retain extra digits where five would erase a real gap.
+export function displayEnergy({minimumEnergy,shortfall}) {
+  const lowerTick = Math.floor(minimumEnergy * 1000) / 1000;
+  const nearTick = minimumEnergy > lowerTick && minimumEnergy - lowerTick < 1e-5;
+  return {
+    minimum: floorBound(minimumEnergy, nearTick ? 8 : 5),
+    gap: shortfall > 0 ? shortfall.toFixed(shortfall < 1e-5 ? 8 : 5) : null,
+  };
+}
+
 export function floorBound(value, decimals) {
   // All UI quantities passed here are nonnegative lower bounds. Round downward.
   const scale = 10 ** decimals;

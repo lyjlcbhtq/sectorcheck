@@ -1,4 +1,4 @@
-import {comparePair, floorBound} from "./bounds.mjs";
+import {comparePair, displayEnergy, floorBound} from "./bounds.mjs";
 const byId = id => document.getElementById(id);
 const ns = "http://www.w3.org/2000/svg";
 function draw(parent, name, attrs, content) {
@@ -55,13 +55,14 @@ async function init() {
     const result=comparePair(p,e,cert);
     byId("corr-out").textContent=p.toFixed(6);
     byId("energy-out").textContent=e.toFixed(3)+" t";
-    byId("minimum").textContent=floorBound(result.minimumEnergy,5)+" t";
+    const display=displayEnergy(result);
+    byId("minimum").textContent=display.minimum+" t";
     byId("weight").textContent=floorBound(result.minimumWeight*100,4).replace(/0$/,"")+"%";
     const status=byId("status"); status.parentElement.classList.toggle("pass",result.energyConsistent);
     status.textContent=result.energyConsistent?"Passes this necessary energy test":"Trial energy is too low";
     byId("reason").textContent=result.energyConsistent
       ?"The energy leaves room for this signal. Other constraints still apply."
-      :`The chosen pair falls below the bound by approximately ${result.shortfall.toFixed(5)} t.`;
+      :`The chosen pair falls below the bound by approximately ${display.gap} t.`;
     byId("plot-desc").textContent=`At P = ${p.toFixed(6)}, trial excess energy ${e.toFixed(3)} t. ${status.textContent}.`;
     plot(p,e,result.minimumEnergy);
   }
